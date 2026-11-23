@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectExplorer from '../components/ProjectExplorer';
+import { getSiteData, toSummary } from '../lib/wp';
+
+const { hero, projects } = await getSiteData();
+---
+
+<Base title="ScreenCandy" description="Selected web design and development work by Neil Sayers.">
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="wrapper hero__inner">
+      <p class="hero__eyebrow">Neil Sayers · Front end developer</p>
+      <h1 class="hero__heading" id="hero-heading">{hero.heading}</h1>
+      <div class="hero__intro prose" set:html={hero.introHtml} />
+    </div>
+  </section>
+
+  <section class="section" id="work" aria-labelledby="work-heading">
+    <div class="wrapper">
+      <h2 class="section__heading" id="work-heading">Selected work</h2>
+      <p class="section__lede">Filter by type of work, search, or pick technologies to narrow things down.</p>
+      <!-- Server-rendered as plain HTML, then hydrated so the filters work. -->
+      <ProjectExplorer client:load projects={projects.map(toSummary)} />
+    </div>
+  </section>
+
+  <section class="section section--alt" id="about-build" aria-labelledby="about-build-heading">
+    <div class="wrapper">
+      <h2 class="section__heading" id="about-build-heading">About this build</h2>
+      <ul class="feature-grid">
+        <li class="feature-grid__item">
+          <h3 class="feature-grid__title">Astro, statically built</h3>
+          <p>Content is pulled from the ScreenCandy WordPress REST API at build time, so every page is plain, fast HTML.</p>
+        </li>
+        <li class="feature-grid__item">
+          <h3 class="feature-grid__title">A SolidJS island</h3>
+          <p>Only the work filter ships JavaScript. It uses Solid signals and memos for fine-grained updates, with no virtual DOM.</p>
+        </li>
+        <li class="feature-grid__item">
+          <h3 class="feature-grid__title">Semantic and accessible</h3>
+          <p>Landmarks, a skip link, labelled controls, pressed states, live result counts and visible focus, aiming for WCAG 2.1 AA.</p>
+        </li>
+        <li class="feature-grid__item">
+          <h3 class="feature-grid__title">Mobile-first CSS</h3>
+          <p>CSS Grid layouts, BEM naming and custom properties, with dark mode and reduced-motion support. No CSS framework.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

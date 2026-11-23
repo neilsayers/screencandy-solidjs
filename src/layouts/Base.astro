@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title === 'ScreenCandy' ? title : `${title} · ScreenCandy`;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="site-header__inner wrapper">
+        <a class="site-header__brand" href="/">Screen<span class="site-header__brand-accent">Candy</span></a>
+        <nav class="site-header__nav" aria-label="Main">
+          <ul class="site-header__menu">
+            <li><a class="site-header__link" href="/#work">Work</a></li>
+            <li><a class="site-header__link" href="/#about-build">About this build</a></li>
+            <li><a class="site-header__link" href="https://screencandy.co.uk/">Main site</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrapper site-footer__inner">
+        <p>Neil Sayers · <a href="https://screencandy.co.uk/">screencandy.co.uk</a></p>
+        <p class="site-footer__meta">Built with Astro and SolidJS. Content from the WordPress REST API.</p>
+      </div>
+    </footer>
+  </body>
+</html>

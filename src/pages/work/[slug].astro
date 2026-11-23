@@ -1,0 +1,95 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { getSiteData, type Project } from '../../lib/wp';
+
+export const getStaticPaths = (async () => {
+  const { projects } = await getSiteData();
+  return projects.map((project, index) => ({
+    params: { slug: project.slug },
+    props: {
+      project,
+      previous: projects[index - 1] ?? null,
+      next: projects[index + 1] ?? null,
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+  previous: Project | null;
+  next: Project | null;
+}
+
+const { project, previous, next } = Astro.props;
+const audienceLabel = project.audience === 'contract' ? 'Contract work' : 'ScreenCandy client work';
+---
+
+<Base title={project.title} description={project.blurb}>
+  <article class="project">
+    <div class="wrapper">
+      <p class="project__back"><a href="/#work">← All work</a></p>
+
+      <header class="project__header">
+        <p class="project__eyebrow">{audienceLabel} · {project.kind}</p>
+        <h1 class="project__title">{project.title}</h1>
+        <p class="project__blurb">{project.blurb}</p>
+      </header>
+
+      <div class="project__layout">
+        {
+          project.image && (
+            <figure class="project__media">
+              <img
+                class="project__image"
+                src={project.image.src}
+                srcset={project.image.srcset}
+                sizes="(min-width: 64rem) 40rem, 100vw"
+                width={project.image.width}
+                height={project.image.height}
+                alt={project.image.alt}
+                fetchpriority="high"
+              />
+            </figure>
+          )
+        }
+
+        <div class="project__body prose" set:html={project.detailHtml} />
+
+        <aside class="project__meta" aria-label="Project details">
+          {project.note && <p class="project__note">{project.note}</p>}
+          <h2 class="project__meta-heading">Tags</h2>
+          <ul class="tag-list">
+            {project.tags.map((tag) => <li class="tag-list__item">{tag}</li>)}
+          </ul>
+          {
+            project.url && (
+              <p>
+                <a class="button" href={project.url} rel="noopener">
+                  Visit the site<span class="visually-hidden"> for {project.title}</span>
+                </a>
+              </p>
+            )
+          }
+        </aside>
+      </div>
+
+      <nav class="pager" aria-label="More work">
+        {
+          previous ? (
+            <a class="pager__link pager__link--prev" href={`/work/${previous.slug}/`}>
+              <span class="pager__label">Previous</span> {previous.title}
+            </a>
+          ) : <span />
+        }
+        {
+          next && (
+            <a class="pager__link pager__link--next" href={`/work/${next.slug}/`}>
+              <span class="pager__label">Next</span> {next.title}
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+</Base>
