@@ -91,7 +91,9 @@ export default function ProjectExplorer(props: Props) {
     on(
       [audience, query, selectedTags],
       ([type, q, tags]) => {
-        const params = new URLSearchParams();
+        // Start from the current query string and replace only our own params, so others (e.g. utm_*) survive.
+        const params = new URLSearchParams(window.location.search);
+        for (const key of ['type', 'q', 'tag']) params.delete(key);
         if (type !== 'all') params.set('type', type);
         if (q.trim()) params.set('q', q.trim());
         for (const tag of tags) params.append('tag', tag);

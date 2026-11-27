@@ -153,7 +153,7 @@ export function getSiteData() {
         blurb: decodeEntities(raw.blurb),
         note: raw.note ? decodeEntities(raw.note) : null,
         audience,
-        tags: raw.tags.map(decodeEntities),
+        tags: (raw.tags ?? []).map(decodeEntities),
         image: toImage(raw.image, `${title} screenshot`),
         detailHtml: raw.detail ?? '',
         url: raw.url,
