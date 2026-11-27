@@ -19,15 +19,16 @@ Main WordPress site: a separate Next.js front end (`../screencandy-vercel` / `..
   - The tag show/hide toggle.
   - Mobile width with no horizontal scroll.
   - Light and dark mode.
-- **Git:** `main` is pushed to `git@github.com:neilsayers/screencandy-solidjs.git` (SSH; HTTPS has no credentials on this Mac). The `CLAUDE.md` file is new and not yet committed.
+- **Git:** `main` is pushed to `git@github.com:neilsayers/screencandy-solidjs.git` (SSH; HTTPS has no credentials on this Mac).
 - **Names:** the folder is `screencandy-solid`, the repo is `screencandy-solidjs`, and the npm package is `screencandy-astro-solid`. They are the same project.
-- **Not deployed yet.**
+- **Deployed on SiteGround** at https://neils206.sg-host.com/ (Site Tools → Devs → Node.js). The GitHub repo is connected with auto-deploy on `main`, so a push redeploys. Settings: Astro preset, Node 22, `npm run build`. There is no deploy script or GitHub Action; the connection lives in Site Tools. Neil's Next.js app (`../screencandy-vercel`) is deployed the same way, although its README still says Vercel.
+- **Restyled** to match the ScreenCandy WordPress theme, taking tokens from `../screencandy-2026/wp-content/themes/screencandy/resources/css/tokens.css` (navy `#00304b`, blue `#0571b0`, pale `#a8dadd`, yellow `#ecc30b`; Archivo headings, Karla body, self-hosted through `@fontsource-variable/*`). The header is navy in both colour schemes. The focus ring is navy in light mode, and yellow only on navy (dark mode). Not like-for-like; it is a quick demo.
 
 ## Stack and versions
 
 - Astro 7.4.13 (`output: 'static'`), `@astrojs/solid-js` 7.1.6, solid-js 1.9.20, TypeScript (strict, `jsxImportSource: "solid-js"`).
 - **Node gotcha:** Astro 7 needs Node ≥ 22.23.4, but the system Node is 22.23.3. Rather than change the system Node, `node@22.23.5` is a **dev dependency**, so npm scripts pick it up from `node_modules/.bin`. `.nvmrc` says 22.23.5. Don't remove it, and don't downgrade to Astro 6 (critical security advisories).
-- No CSS framework, and no state library.
+- No CSS framework, and no state library. Fonts: `@fontsource-variable/archivo` and `@fontsource-variable/karla`.
 
 ## How it works
 
@@ -95,10 +96,10 @@ npx astro check   # type check
 
 ## Likely next tasks
 
-1. **Deploy** to Netlify or Vercel (build `npm run build`, output `dist`). Neil handles account creation and sign-in himself.
+1. **Redeploys:** pushing to `main` triggers one. WordPress content changes need a redeploy too ("Save and deploy" in Site Tools, or a push).
 2. **Make the GitHub repo public** if it isn't already, because his CV links to it. Neil does this in GitHub settings.
-3. Optionally, a **WordPress deploy hook**, so saving a project triggers a rebuild.
-4. Once there's a live URL, Neil may want it added to his CVs and job emails.
+3. Optionally, a **WordPress deploy hook**, so saving a project triggers a rebuild (check whether SiteGround offers a hook URL).
+4. Neil may want the live URL added to his CVs and job emails. If a proper domain is used, add `site` to `astro.config.mjs`, plus a sitemap and Open Graph tags.
 
 ## Working with Neil
 
